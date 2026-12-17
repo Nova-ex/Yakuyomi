@@ -63,7 +63,8 @@ object EngineConfigMapping {
             thinking = prefs.thinking.get(),
         )
         if (target != TranslationPreferences.DEFAULT_TARGET_LANG) {
-            translatorCfg = translatorCfg.copy(sampleSource = "", sampleTarget = "")
+            val (sampleSrc, sampleTgt) = TranslatorConfig.defaultSamplesFor(target)
+            translatorCfg = translatorCfg.copy(sampleSource = sampleSrc, sampleTarget = sampleTgt)
         }
 
         // OCR 逐行並發度：auto=核數 / 2/4/6/8（concurrent 鎖 true）。真機 8.9s→4.8s。
@@ -126,6 +127,7 @@ object EngineConfigMapping {
         fontScale = parseFloat(prefs.fontScale.get(), 0.3f, 1.5f, 0.85f),
         // 進階排版：縱中橫（直排短 ASCII 串水平並排，預設開）。
         tateChuYoko = prefs.tateChuYoko.get(),
+        targetLangName = prefs.targetLangName.get(),
     )
 
     /**

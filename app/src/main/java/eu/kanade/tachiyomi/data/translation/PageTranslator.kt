@@ -31,6 +31,7 @@ import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.Json
 import li.joye.yakuyomi.engine.CharSegmenter
 import li.joye.yakuyomi.engine.Detector
+import li.joye.yakuyomi.engine.EngineFonts
 import li.joye.yakuyomi.engine.Inpainter
 import li.joye.yakuyomi.engine.NcnnFlavor
 import li.joye.yakuyomi.engine.NcnnForwardAbortedException
@@ -1818,6 +1819,7 @@ class PageTranslator(private val context: Context) {
 
             val regions = regionsFromMaterials(materials)
             val cleaned = inpainter!!.inpaint(original, regions, mask) // 引擎內部 copy 輸入，不會 mutate original/mask
+            EngineFonts.init(context)
             val finalPage = Renderer.render(cleaned, regions, renderCfg!!, null) // 引擎內部 copy cleaned
 
             try {

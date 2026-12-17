@@ -279,8 +279,9 @@ class TranslationPreferences(
         // ⚠️ 與引擎 TranslatorConfig.toLangName / fromLangName 預設「逐字一致」（引擎＝真理來源）。
         //   鏡像而非共用：本類在 :domain，:domain 不依賴引擎（只 :app 依賴）→ 不能 import 引擎常數。
         //   改一邊請同步改 engine/Config.kt，否則 few-shot 保留/清除判斷會 drift。
-        /** 預設目標＝台灣繁中。非此值時 PageTranslator 不放引擎內建的日→繁中 few-shot（避免範例語言衝突）。 */
+        /** 預設目標＝台灣繁中。非此值時 PageTranslator 依引擎內建語言預設帶入對應 few-shot（繁中／阿拉伯文有內建範例，其餘清空免衝突）。 */
         const val DEFAULT_TARGET_LANG = "Traditional Chinese (Taiwan, 台灣慣用的繁體中文用語)"
+        const val ARABIC_TARGET_LANG = "Arabic (العربية)"
         const val DEFAULT_SOURCE_LANG = "Japanese"
         const val DEFAULT_ORIENTATION = "auto"
         const val DEFAULT_INPAINT_METHOD = "auto_whole" // 下載/手動翻＝AI 去字（引擎把非 boxfill 一律當 aot·整頁 768）

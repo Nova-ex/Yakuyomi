@@ -53,6 +53,17 @@ class EngineConfigMappingTest {
     }
 
     @Test
+    fun `阿拉伯文目標語言帶入內建阿拉伯文 few-shot 並同步傳給排版設定`() {
+        val p = prefs { targetLangName.set(TranslationPreferences.ARABIC_TARGET_LANG) }
+        val cfg = EngineConfigMapping.buildEngineConfig(p, "auto_whole")
+        cfg.translator.toLangName shouldBe li.joye.yakuyomi.engine.TranslatorConfig.ARABIC_TARGET_LANG
+        cfg.translator.sampleSource shouldBe li.joye.yakuyomi.engine.TranslatorConfig.BUILTIN_SAMPLE_SOURCE
+        cfg.translator.sampleTarget shouldBe li.joye.yakuyomi.engine.TranslatorConfig.BUILTIN_SAMPLE_TARGET_ARABIC
+        cfg.render.targetLangName shouldBe TranslationPreferences.ARABIC_TARGET_LANG
+        EngineConfigMapping.renderConfig(p).targetLangName shouldBe TranslationPreferences.ARABIC_TARGET_LANG
+    }
+
+    @Test
     fun `重繪的去字與排版設定和翻譯那份逐欄相同`() {
         val setups = listOf<TranslationPreferences.() -> Unit>(
             {},

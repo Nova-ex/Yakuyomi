@@ -13,6 +13,7 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
+import li.joye.yakuyomi.engine.EngineFonts
 import li.joye.yakuyomi.engine.PageResult
 import li.joye.yakuyomi.engine.TranslationEngine
 import li.joye.yakuyomi.engine.Yakuyomi
@@ -205,6 +206,7 @@ class TranslationEngineService(private val context: Context) {
             // 去字法照呼叫端傳入（佇列逐章帶來的去字法），其餘參數（語言/緒數/排版…）照使用者設定。
             val cfg = TranslationEngineConfig.buildEngineConfig(translationPreferences, methodRaw)
             TraceLog.log("svc", "ensureEngine.create.start")
+            EngineFonts.init(context)
             val built = Yakuyomi.create(bundle.models, bundle.alphabet, apiKey(), cfg)
             TraceLog.log("svc", "ensureEngine.create.done")
             engine = built

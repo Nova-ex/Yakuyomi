@@ -325,6 +325,7 @@ object SettingsTranslationScreen : SearchableSettings {
 
         val targetLangs = persistentMapOf(
             TranslationPreferences.DEFAULT_TARGET_LANG to stringResource(MR.strings.pref_translation_lang_trad_chinese),
+            TranslationPreferences.ARABIC_TARGET_LANG to stringResource(MR.strings.pref_translation_lang_arabic),
             "Japanese" to stringResource(MR.strings.pref_translation_lang_japanese),
             "Simplified Chinese" to stringResource(MR.strings.pref_translation_lang_simp_chinese),
             "English" to stringResource(MR.strings.pref_translation_lang_english),
@@ -339,6 +340,7 @@ object SettingsTranslationScreen : SearchableSettings {
             "" to stringResource(MR.strings.pref_translation_lang_auto_detect),
             TranslationPreferences.DEFAULT_SOURCE_LANG to stringResource(MR.strings.pref_translation_lang_japanese),
             TranslationPreferences.DEFAULT_TARGET_LANG to stringResource(MR.strings.pref_translation_lang_trad_chinese),
+            TranslationPreferences.ARABIC_TARGET_LANG to stringResource(MR.strings.pref_translation_lang_arabic),
             "Simplified Chinese" to stringResource(MR.strings.pref_translation_lang_simp_chinese),
             "English" to stringResource(MR.strings.pref_translation_lang_english),
             "Korean" to stringResource(MR.strings.pref_translation_lang_korean),

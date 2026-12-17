@@ -1535,6 +1535,7 @@
     <string name="action_collapse_all">全部收合</string>
     <string name="translation_status_queued">排隊中</string>
     <string name="translation_status_translating">翻譯中</string>
+    <string name="pref_translation_lang_arabic">阿拉伯文（العربية）</string>
     <string name="pref_translation_lang_english">英文</string>
     <string name="pref_translation_lang_french">法文</string>
     <string name="pref_translation_lang_german">德文</string>
